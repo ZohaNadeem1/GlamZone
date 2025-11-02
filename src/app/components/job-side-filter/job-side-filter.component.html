@@ -1,0 +1,20 @@
+<div class="m-3 p-3">
+  <h6 class="text-danger">Jobs Type</h6>
+  <p class="text-muted" style="font-size: 12px;">We are delivering flexible durations for job.</p>
+  <ul class="list-group" >
+    <li *ngFor="let jobType of jobTypes" class="list-group-item" style="border: none;">
+      <input [checked]="jobType.select" (change)="filterJob($event)" [value]="jobType.id" class="form-check-input me-1" type="checkbox" value="" aria-label="...">
+      <span class="text-muted">{{ jobType.job}}</span>
+    </li>
+  </ul>
+</div>
+<div class="m-3 bg-light p-3">
+  <h6 class="text-primary">Jobs Professions</h6>
+  <p class="text-muted" style="font-size: 12px;">Jobs Categories by Pressions.</p>
+  <ul class="list-group">
+    <li *ngFor="let jobProfession of jobProfessions" class="list-group-item">
+      <input [checked]="jobProfession.select" (change)="filterJob($event)" [value]="jobProfession.id" class="form-check-input me-1" type="checkbox" value="" aria-label="...">
+      <span class="text-muted">{{jobProfession.profession}}</span>
+    </li>
+  </ul>
+</div>

@@ -1,0 +1,185 @@
+[33mcommit e0237b272439e3eed21e8d5df5b000dd4f37a05d[m[33m ([m[1;36mHEAD -> [m[1;32mmain[m[33m)[m
+Author: ZohaNadeem1 <zohanadeem839@gmail.com>
+Date:   Wed Feb 14 07:38:49 2024 +0500
+
+    last commit
+
+[33mcommit 436632abb0e851b3bd023300cc835d0b9e782347[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: ZohaNadeem1 <zohanadeem839@gmail.com>
+Date:   Tue Feb 13 16:13:11 2024 +0500
+
+     worked on forget password
+
+[33mcommit 4b62a6508293ca6ddfd9df98d490aff0bbffc7df[m
+Merge: dcba497 6e96256
+Author: ZohaNadeem1 <zohanadeem839@gmail.com>
+Date:   Sun Feb 11 15:59:31 2024 +0500
+
+    Merge branch 'main' of https://github.com/Saeed-Ahmed-201/GlamZone-Final
+
+[33mcommit dcba4978b85a30a3760a04190e969160d439e33a[m
+Author: ZohaNadeem1 <zohanadeem839@gmail.com>
+Date:   Sun Feb 11 15:55:05 2024 +0500
+
+    commit
+
+[33mcommit 6e962561e7c84f01293d72e856a2d92080e10441[m
+Author: saeed.ahmed <saeedsheikhdadu@gmail.com>
+Date:   Sun Feb 11 15:30:50 2024 +0500
+
+    signup form changes
+
+[33mcommit 1dc328919101c9d8536aadd40a845e2d1d96cf10[m
+Author: saeed.ahmed <saeedsheikhdadu@gmail.com>
+Date:   Sun Feb 11 14:46:56 2024 +0500
+
+    booking, services, and bookings are done for if not added parlour
+
+[33mcommit 56ae93eeb4b8e5305edb9c4ea58ce34ade24abb1[m
+Author: saeed.ahmed <saeedsheikhdadu@gmail.com>
+Date:   Sun Feb 11 13:28:12 2024 +0500
+
+    changes are done with service related
+
+[33mcommit 7ab2a97ab79feaf8c42b7c5c2cc2495fbc2e9325[m
+Author: saeed.ahmed <saeedsheikhdadu@gmail.com>
+Date:   Fri Feb 9 20:47:26 2024 +0500
+
+    services are completed without error
+
+[33mcommit 35f75d9862de6e3f7454b48992e919f93ca8c5b9[m
+Merge: bcb632a 2164d41
+Author: saeed.ahmed <saeedsheikhdadu@gmail.com>
+Date:   Fri Feb 9 01:18:55 2024 +0500
+
+    merged code
+
+[33mcommit bcb632ac1055a2dc5302cdbec4cbc750231522f6[m
+Author: saeed.ahmed <saeedsheikhdadu@gmail.com>
+Date:   Fri Feb 9 01:04:08 2024 +0500
+
+    popus are added only service add and update remain and error messages
+
+[33mcommit 6fa4a2230a19909caf98cd3f373522a4270f3387[m
+Author: saeed.ahmed <saeedsheikhdadu@gmail.com>
+Date:   Fri Feb 9 00:07:51 2024 +0500
+
+    booking status added
+
+[33mcommit c81d9005616dfbab53f6de1325c06abf8caec840[m
+Author: saeed.ahmed <saeedsheikhdadu@gmail.com>
+Date:   Thu Feb 8 23:48:47 2024 +0500
+
+    dashboard completed
+
+[33mcommit 37fa07228a9d6f011459205293cab2f042980b16[m
+Author: saeed.ahmed <saeedsheikhdadu@gmail.com>
+Date:   Thu Feb 8 20:56:32 2024 +0500
+
+    dashboard service api is done only display value on charts remains
+
+[33mcommit 2164d41d1665c3a22fdd0b998d65d135a8c9fe0f[m
+Author: ZohaNadeem1 <zohanadeem839@gmail.com>
+Date:   Wed Feb 7 21:25:21 2024 +0500
+
+    make service  pop-up dynamic
+
+[33mcommit 723cb1dfb9668538165b691593d78431be82dac2[m
+Merge: 4e7595e 83a4837
+Author: ZohaNadeem1 <zohanadeem839@gmail.com>
+Date:   Wed Feb 7 21:24:06 2024 +0500
+
+    worked on service pop-up now u can make it dynamic
+
+[33mcommit 4e7595e546976d0c4feb98fe4533d9e4128e5689[m
+Merge: 66baa06 b76c40f
+Author: ZohaNadeem1 <zohanadeem839@gmail.com>
+Date:   Wed Feb 7 19:40:16 2024 +0500
+
+    service popup
+
+[33mcommit 83a48373e801f85258bf8267af6b382099e634be[m
+Author: saeed.ahmed <saeedsheikhdadu@gmail.com>
+Date:   Wed Feb 7 18:33:44 2024 +0500
+
+    settings are done for service table and default image
+
+[33mcommit 66baa06eec4a407002db77ea90dd087019eda64e[m
+Author: ZohaNadeem1 <zohanadeem839@gmail.com>
+Date:   Tue Feb 6 17:57:58 2024 +0500
+
+    set  home page slider
+
+[33mcommit b76c40fca7099eba5abd6c880eee1f37cf912d1a[m
+Merge: f9fd74d 81b95dd
+Author: saeed.ahmed <saeedsheikhdadu@gmail.com>
+Date:   Mon Feb 5 23:12:04 2024 +0500
+
+    Merge branch 'main' of https://github.com/Saeed-Ahmed-201/GlamZone-Final
+
+[33mcommit f9fd74df01b3b30fbd38524141443e2d2a312887[m
+Author: saeed.ahmed <saeedsheikhdadu@gmail.com>
+Date:   Mon Feb 5 23:11:54 2024 +0500
+
+    changes are done for charts only actual data need to be set..
+
+[33mcommit 81b95dd6b4b452d8367dd41d38b8470fe0521ff0[m
+Merge: 06dc604 799a5df
+Author: ZohaNadeem1 <zohanadeem839@gmail.com>
+Date:   Mon Feb 5 19:36:46 2024 +0500
+
+    Merge branch 'main' of https://github.com/Saeed-Ahmed-201/GlamZone-Final
+
+[33mcommit 06dc604d99fd0a7b9bb766e0eba3e4f8c08215b1[m
+Author: ZohaNadeem1 <zohanadeem839@gmail.com>
+Date:   Mon Feb 5 19:36:16 2024 +0500
+
+    worked on service pop and valid the booking form
+
+[33mcommit 799a5df3873da2c13932e061a42267fa055f16d8[m
+Author: saeed.ahmed <saeedsheikhdadu@gmail.com>
+Date:   Mon Feb 5 19:34:13 2024 +0500
+
+    changes
+
+[33mcommit f509db3b2ed80e3f872b1eb5487b57ed90e41aa3[m
+Author: saeed.ahmed <saeedsheikhdadu@gmail.com>
+Date:   Sun Feb 4 23:29:40 2024 +0500
+
+    only service reviews and service book pop up remains
+
+[33mcommit 0c55428541178453865c87674af30c5b942ea379[m
+Author: saeed.ahmed <saeedsheikhdadu@gmail.com>
+Date:   Sun Feb 4 20:43:13 2024 +0500
+
+    work is continue on reach us
+
+[33mcommit f01e6fe4cb658090d6a61b2a119a9523edc09af0[m
+Author: saeed.ahmed <saeedsheikhdadu@gmail.com>
+Date:   Sat Feb 3 19:59:58 2024 +0500
+
+    jobs are done for parlour details
+
+[33mcommit 646a03ce4f3544f8d35d6763a8f156ca1e190861[m
+Author: saeed.ahmed <saeedsheikhdadu@gmail.com>
+Date:   Fri Feb 2 17:34:45 2024 +0500
+
+    parlour listing is completed 90% now moved to parlour details page
+
+[33mcommit 41269e686eb30dc52279b913d7441ce6a525f6b1[m
+Author: saeed.ahmed <saeedsheikhdadu@gmail.com>
+Date:   Wed Jan 31 18:34:10 2024 +0500
+
+    changes are completed for job and started work parlour
+
+[33mcommit f5414c8d57c95ca45e06512ca6ece540258a3f50[m
+Author: saeed.ahmed <saeedsheikhdadu@gmail.com>
+Date:   Wed Jan 31 00:04:26 2024 +0500
+
+    apply job validation are done only filter remains on load more
+
+[33mcommit e8d4d4c895efbd2e913f9a0dfaf582b52b81489f[m
+Author: saeed.ahmed <saeedsheikhdadu@gmail.com>
+Date:   Tue Jan 30 15:12:59 2024 +0500
+
+    first commit

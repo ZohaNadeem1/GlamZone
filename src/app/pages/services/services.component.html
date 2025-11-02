@@ -1,0 +1,31 @@
+<app-pop-up [service]="selectedService" modalId="service"></app-pop-up>
+<div class="container-fluid p-3 page-container" style="margin-top: 85px;">
+  <div class="row ms-auto">
+    <div class="col-md-3 bg-white">
+      <app-services-filter (filter)="filterServices($event)"></app-services-filter>
+    </div>
+    <div class="col-md-8 mx-3 p-3 bg-light">
+      <h5 class="text-muted">SERVICES RESULT ({{ services.length > 0 ? services.length  : 0 }})</h5>
+      <p style="font-size:12px;">Explore our curated services designed to pamper and enhance your natural radiance, because you deserve the
+        exquisite touch of beauty.
+      </p>
+      <ng-container *ngIf="services.length > 0; else noResults">
+        <div  *ngFor="let service of services" class="card mb-3">
+          <app-service-card (serviceResult)="getService($event)" [item]="service"></app-service-card>
+        </div>
+        <div class="d-flex justify-content-center mx-auto">
+          <p-button size="small" *ngIf="hasMoreRecords" label="LOAD MORE SERVICES" [loading]="loading" (onClick)="load()"></p-button>
+        </div>
+        <h6 *ngIf="hasMoreMessage" class="text-danger text-center mt-2">*No More Results</h6>
+      </ng-container>
+      <ng-template #noResults>
+                <div class="p-5 text-center">
+                  <img width="57%" height="57%" class="img-response mr-3" src="../../../assets/imgs/no-record-found.jpg" alt="">
+                  <div>
+                    <p class="text-muted my-3">NO RECORD FOUND</p>
+                  </div>
+                </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

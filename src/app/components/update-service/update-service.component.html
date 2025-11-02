@@ -1,0 +1,64 @@
+<div class="card flex justify-content-center">
+  <p-dialog header="UPDATE SERVICE" [maximizable]="true" (onHide)="clear()" [(visible)]="visible" [style]="{width: '50vw'}">
+    <div class="container-fluid">
+      <form [formGroup]="editServiceForm" (ngSubmit)="submitService()">
+      <div class="row">
+        <div class="col-md-12 p-3 bg-light">
+          <div class="flex flex-column gap-2">
+            <label style="font-size: 12px;" for="username">SERVICE TITLE</label>
+            <input style="border: 1px solid black;" formControlName="title"  pInputText placeholder="ADD SERVICE TITLE" id='service-title' aria-describedby="service-help" />
+            <div *ngIf="editServiceForm.get('title')?.invalid && editServiceForm.get('title')?.touched">
+              <span class="text-danger" style="font-size: 12px;" *ngIf="editServiceForm.get('title')?.hasError('required')">*Service title is required</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-3 p-fluid mb-1">
+            <div class="flex-auto">
+              <label style="font-size: 12px;" class="font-bold block" for="service-price">SERVICE PRICE</label>
+              <p-inputNumber formControlName="price" [autofocus]="false" id="service-price" [style]="{'border-radius':'0px','height': '12px','font-size': '12px'}"
+               placeholder="SERVICE PRICE" inputId="currency-us" mode="currency" currency="PKR" locale="en-US"> </p-inputNumber>
+               <div *ngIf="editServiceForm.get('price')?.invalid && editServiceForm.get('price')?.touched">
+                <span class="text-danger" style="font-size: 12px;" *ngIf="editServiceForm.get('price')?.hasError('required')">*Service price is required</span>
+               </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap  p-fluid">
+            <div class="flex-auto">
+              <p style="font-size: 12px;" class="mt-2" for="job-salary">SERVICE DESCRIPTION</p>
+              <textarea formControlName="description"  style="width: 100%; margin-top:-12px; border: 1px solid black;" rows="3" placeholder="Service Description" [maxLength]="100" [autocapitalize]="true" cols="30" pInputTextarea ></textarea>
+              <div *ngIf="editServiceForm.get('description')?.invalid && editServiceForm.get('description')?.touched">
+                <span class="text-danger" style="font-size: 12px;" *ngIf="editServiceForm.get('description')?.hasError('required')">*Service description is required</span>
+               </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap  p-fluid">
+            <label style="font-size: 12px;" class="text-primary font-bold block" for="service-price">SERVICE CATEGORY</label>
+            <p class="text-muted" style="font-size: 12px;">Please, choose your service category.</p>
+            <ul class="list-group">
+              <li *ngFor="let profession of professions" class="list-group-item">
+                <input  [checked]="profession.select" (change)="choices($event)" [value]="profession.id"  class="form-check-input me-1" type="checkbox" aria-label="...">
+                <span style="font-size: 13px;">{{profession.profession}}</span>
+              </li>
+            </ul>
+            <p *ngIf="selectOneCategory" class="text-danger text-center" style="font-size: 12px;">Please select at least one profession</p>
+          </div>
+        <!-- <div class="col-md-6">
+          <p class="text-muted text-center" style="font-size: 12px;">PLEASE, CHOOSE SERVICE RELATED 2 PICTURES</p>
+          <div class="card flex justify-content-center">
+            <p-toast></p-toast>
+            <p-fileUpload name="files[]" [chooseStyleClass]="'custom-choose-btn'" [chooseLabel]="'SERIVCE PICTURES'" [fileLimit]="2" [showUploadButton]="false" [showCancelButton]="true"  (onSelect)="onUpload($event)" [multiple]="true" accept="image/*" [maxFileSize]="1000000">
+                <ng-template pTemplate="content">
+                    <ul *ngIf="uploadedFiles.length">
+                        <li *ngFor="let file of uploadedFiles">{{ file.name }} - {{ file.size }} bytes</li>
+                    </ul>
+                </ng-template>
+            </p-fileUpload>
+          </div>  -->
+        </div> 
+        <div class="d-flex justify-content-center mt-3">
+          <p-button [disabled]="editServiceForm.invalid" class="m-1" [style]="{'height': '15px'}" label="UPDATE SERVICE" size="small" [loading]="loading" (click)="updateService()"></p-button>
+        </div>
+      </div>
+    </form>
+    </div>
+  </p-dialog>
+</div>

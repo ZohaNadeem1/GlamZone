@@ -1,0 +1,59 @@
+<div class="modal-body">
+  <div class="container-fluid" id="banner" style="margin-top: 85px;">
+    <div class="row">
+      <div class="col-md-6 text-center" style="padding: 250px;">
+        <div id="slogan">
+          <h1><span class="text-primary">REACH </span>US</h1>
+          <p class="text-muted">Beauty is a power the smile is it's sword.</p>
+          <p class="Welcome">You are on the top rated plattform. We have the variety of Parlours here you go ahead for
+            more inspirations.</p>
+        </div>
+      </div>
+      <div class="col-md-6 ms-auto">
+        <div style="background-color:rgba(255, 255, 255, 0.9); margin-top: 100px;">
+          <div class="container-fluid right-panel mt-5">
+            <form [formGroup]="feedbackForm" (ngSubmit)="submitFeedback()">
+              <div class="row">
+                <div class="col md-6 mt-3" style="padding: 50px">
+                  <h3 class="text-center">YOUR FEEDBACK IS <span class="text-danger">SO MUCH IMPORTANT</span></h3>
+                  <p class="text-center" style="font-size: 12px;">Transforming feedback into beauty, because your words are the reflection of our commitment to excellence at <span class="text-danger">GlamZone</span>.</p>
+                  <div class="col md-6">
+                    <div class="flex flex-column gap-2">
+                      <label for="fullname">Full Name</label>
+                      <input formControlName="fullName" pInputText placeholder="Please, enter fullname" id="fullname" aria-describedby="fullname-help" />
+                      <!-- <small id="username-help">Enter your username to reset your password.</small> -->
+                      <div *ngIf="feedbackForm.get('fullName')?.invalid && feedbackForm.get('fullName')?.touched">
+                        <span class="text-danger" style="font-size: 12px;" *ngIf="feedbackForm.get('fullName')?.hasError('required')">*Fullname is required</span>
+                      </div>
+                    </div>
+                  <div class="flex flex-column gap-2">
+                    <label for="email">Email</label>
+                    <input formControlName="email" pInputText  placeholder="Please, enter email e.g abcd@gmail.com" id="email" aria-describedby="email-help" />
+                    <div *ngIf="feedbackForm.get('email')?.invalid && feedbackForm.get('email')?.touched">
+                      <span class="text-danger" style="font-size: 12px;" *ngIf="feedbackForm.get('email')?.hasError('required')">*Email is required</span>
+                      <span class="text-danger" style="font-size: 12px;" *ngIf="feedbackForm.get('email')?.hasError('email')">*Valid email is required</span>
+                    </div>
+                    <!-- <small id="username-help">Enter your username to reset your password.</small> -->
+                  </div>
+                  <div class="flex flex-wrap  p-fluid">
+                    <div class="flex-auto">
+                      <label class="mb-3" for="message">Message</label>
+                      <textarea formControlName="message" id="message" style="width: 100%; margin-top:-12px" rows="3" placeholder="MESSAGE" [maxLength]="100" [autocapitalize]="true" cols="30" pInputTextarea ></textarea>
+                      <div *ngIf="feedbackForm.get('message')?.invalid && feedbackForm.get('message')?.touched">
+                        <span class="text-danger" style="font-size: 12px;" *ngIf="feedbackForm.get('message')?.hasError('required')">*Message is required</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p *ngIf="feedbackLabel" class="text-success text-center">Your feedback submitted to us. Thanks! </p>
+                </div>  
+                <button [disabled]="feedbackForm.invalid" type="button" (click)="addFeedback()" class="btn btn-primary btn-sm m-2 float-end">SEND</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

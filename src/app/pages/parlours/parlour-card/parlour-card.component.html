@@ -1,0 +1,21 @@
+<div class="container-fluid parlour-card mb-3">
+  <div class="row m-2" *ngIf="parlourCardDetails">
+    <div class="col-md-4 col-sm-12 col-lg-4 p-3">
+        <p-image *ngIf="parlourCardDetails?.gallaryPics; else notFoundService" class="img-fluid parlour-image p-1" [preview]="true" width="330px" height="220px" [src]="parlourCardDetails?.gallaryPics[0]" [alt]="parlourCardDetails.businessTitle" />
+        <ng-template #notFoundService>
+          <img class="img-responsive" style="width:100%; height: 100%;"  src="../../../assets/imgs/parlour.jpg" [alt]="'abc'" class="product-image" />    
+          <p style="font-size: 12px;" class="text-muted text-center">PARLOUR PICTURE BY GLAMZONE</p>
+      </ng-template>
+    </div>
+    <div class="col-md-8 col-sm-12 col-lg-8 p-3">
+      <h1 class="text-muted" style="font-family:Arial, Helvetica, sans-serif">{{parlourCardDetails.businessTitle | uppercase}} 
+      </h1>
+      <span style="font-size: 15px; font-weight: bold;" class="text-primary">{{parlourCardDetails.businessSlogan | uppercase}}</span>
+      <h6 class=" my-3">Business Category <span class="text-danger" *ngFor="let category of parlourCardDetails?.businessCategory"> {{ category | uppercase}} </span></h6>
+      <h6 class="">Reach Us {{parlourCardDetails.businessContact != undefined ? "+92 " + parlourCardDetails.businessContact : 'Contact Not Avialable'}}</h6>
+      <h6 class="my-3">Business Locations <span class="text-danger" *ngFor="let location of parlourCardDetails?.location"> {{ location | uppercase}}.</span></h6>
+      <h6 class="my-3">Business Address <span class="text-danger" >{{ parlourCardDetails?.businessAddress == '' ? parlourCardDetails?.businessAddress : 'N/A'}} </span></h6>
+      <button (click)="sendParlourData(parlourCardDetails)"  class="btn btn-sm btn-danger float-end" routerLink="details/{{parlourCardDetails._id }}">VISIT US</button>
+    </div>
+  </div> 
+</div>

@@ -1,0 +1,23 @@
+<p-dialog header="{{title}}" [(visible)]="visible" (onHide)="visible = false" [style]="{width: '50vw', 'font-size':'12px'}"  [maximizable]="true">
+  <div *ngIf="viewDetails" class="container-fluid">
+    <div *ngIf="view == 'service'" class="row">
+      <div class="col-md-5">
+        <app-slider [height]="'350px'" [images]="data?.servicePicture"></app-slider>
+      </div>
+      <div class="col-md-7 p-3 bg-light">
+        <h6 class="text-danger mb-0">{{ data?.title | uppercase }}</h6>
+        <span style="margin-top: -10px;">Status {{ data?.isServiceActive }}</span>  
+        <p>PRICE {{ data?.price | currency: ' PKR '}}</p>
+        <p class="mt-0" *ngIf="data?.serviceCategory.length > 0"> Category 
+            <p-tag *ngFor="let category of data?.serviceCategory"  [style]="{'margin':'1px','height':'12px','font-size':'10px', 'border-radius': '0px'}" [value]="category"></p-tag>
+        </p>
+        <div class="bg-white m-1 p-3">
+          <p>Description, {{ data?.description }}</p>
+        </div>
+        <!-- <div class="flex">
+          <p-button class="mt-3 float-end" size="small" [style]="{'height':'10px'}" saverity="danger" label="BOOKINGS" [loading]="loading" (onClick)="load()"></p-button>
+          </div> -->
+      </div>
+    </div>
+  </div>
+</p-dialog>

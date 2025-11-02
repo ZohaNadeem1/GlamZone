@@ -1,0 +1,22 @@
+<div class="container-fluid">
+  <div class="row g-0">
+    <div class="col-md-12">
+      <div class="card-body" *ngIf="item">
+        <h5 class="card-title">{{ item?.title | uppercase }}  {{ item?.parlourTitle | uppercase }}</h5>
+        <p style="font-size: 12px;" class="text-muted">Service Category -   
+          <span class="text-danger" *ngFor="let category of item?.serviceCategory"> {{ category }} </span>
+        </p>
+        <p style="font-size: 14px;" class="card-text">{{ item?.description }}</p>
+        <p style="font-size: 12px;" class="card-text">
+              <!-- <small class="text-muted">Posted 3 mins ago</small> -->
+            - <small class="text-danger">  PRICE PKR. {{ item?.price }} </small>
+            - <small class="text-primary">  Location  
+              <small *ngFor="let location of item?.location"> {{ location }}</small> 
+            </small>
+          </p>
+          <!-- <button class="btn btn-sm btn-primary m-1"  data-bs-toggle="modal" data-bs-target="#staticBackdrop">View Details</button> -->
+          <button (click)="setService(item)" type="button" data-bs-toggle="modal" data-bs-target="#service" class="btn btn-sm btn-danger ">View Details</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+<div *ngIf="images?.length != 0; else notFoundService" class="card flex justify-content-center">
+  <p-carousel   [showNavigators]="false" *ngIf="images" [value]="images" orientation="vertical" [verticalViewPortHeight]="height">
+    <ng-template style="height: 300px;" let-image pTemplate="image">
+          <div class="carousel-image-container">
+              <div class="p-1">
+                  <div class="">
+                      <img class="img-responsive" style="width: 99%; height: 340px; object-fit: fill;"  [src]="image" [alt]="'abc'" />    
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </p-carousel>
+</div>
+<ng-template #notFoundService>
+    <img *ngIf="images" class="img-responsive" style="width:100%; height: 100%;"  src="../../../assets/imgs/not-found-service.jpg" [alt]="'abc'" class="product-image" />    
+    <p class="text-muted text-center">NO SERVICE PICTURES ARE UPLOAD FOR SERVICE</p>
+</ng-template>

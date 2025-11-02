@@ -1,0 +1,101 @@
+<div class="card flex justify-content-center">
+  <p-dialog header="ADD JOB" (onHide)="clear()" [(visible)]="visible" [maximizable]="true" [style]="{width: '50vw'}">
+    <div class="container">
+      <div class="row">
+        <form [formGroup]="addJobForm" >
+          <h6 class="text-muted text-center">ADD A NEW JOB FOR YOUR PARLOUR</h6>
+          <div class="col-md-12 bg-light p-3  mb-1">
+            <div class="flex flex-column gap-2">
+              <label style="font-size: 12px;" for="username">JOB TITLE</label>
+              <input pInputText formControlName="jobTitle" placeholder="ADD JOB TITLE" id='job-title' aria-describedby="username-help" />
+              <div *ngIf="addJobForm.get('jobTitle')?.invalid && addJobForm.get('jobTitle')?.touched">
+                <span class="text-danger" style="font-size: 12px;" *ngIf="addJobForm.get('jobTitle')?.hasError('required')">*Job title is required</span>
+              </div>
+            </div>
+          <div class="flex flex-wrap gap-3 p-fluid mb-1">
+            <div class="flex-auto">
+              <label style="font-size: 12px;" class="font-bold block" for="job-salary">JOB SALARY</label>
+              <p-inputNumber formControlName="jobSalary" [autofocus]="false" id="job-salary" [style]="{'border-radius':'0px','height': '12px','font-size': '12px'}"
+              placeholder="Job Salary" inputId="currency-us" mode="currency" currency="PKR" locale="en-US"> </p-inputNumber>
+              <div *ngIf="addJobForm.get('jobSalary')?.invalid && addJobForm.get('jobSalary')?.touched">
+                <span class="text-danger" style="font-size: 12px;" *ngIf="addJobForm.get('jobSalary')?.hasError('required')">*Job salary is required</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap  p-fluid">
+            <div class="flex-auto">
+              <p style="font-size: 12px;" class="mt-2" for="job-salary">JOB DESCRIPTION</p>
+              <textarea formControlName="jobDescription"  style="width: 100%; margin-top:-12px" rows="3" placeholder="Job description" [maxLength]="100" [autocapitalize]="true" cols="30" pInputTextarea ></textarea>
+              <div *ngIf="addJobForm.get('jobDescription')?.invalid && addJobForm.get('jobDescription')?.touched">
+                <span class="text-danger" style="font-size: 12px;" *ngIf="addJobForm.get('jobDescription')?.hasError('required')">*Job description is required</span>
+              </div>
+            </div>
+          </div>
+          <h6 class="text-muted" style="font-size: 12px;">JOB QUALIFICATION</h6>
+          <div class="flex p-fluid">
+            <div class="flex-auto">
+              <div class="card gap-1 mt-1 p-2" style="border:1px solid black">
+                <div class="flex align-items-center">
+                  <p-radioButton formControlName="jobQualification" name="jobQualification" value="Not Required" [(ngModel)]="educationRequirement" inputId="not-required"></p-radioButton>
+                  <label for="not-required" class="ml-2">Not Required</label>
+                </div>
+                <div class="flex align-items-center">
+                  <p-radioButton formControlName="jobQualification" name="jobQualification" value="Diploma" [(ngModel)]="educationRequirement" inputId="diploma"></p-radioButton>
+                  <label for="diploma" class="ml-2">Diploma</label>
+                </div>
+                <div class="flex align-items-center">
+                  <p-radioButton formControlName="jobQualification" name="jobQualification" value="Matric" [(ngModel)]="educationRequirement" inputId="matric"></p-radioButton>
+                  <label for="matric" class="ml-2">Matric</label>
+                </div>
+                <div class="flex align-items-center">
+                  <p-radioButton formControlName="jobQualification" name="jobQualification" value="Intermediate" [(ngModel)]="educationRequirement" inputId="intermediate"></p-radioButton>
+                  <label for="intermediate" class="ml-2">Intermediate</label>
+                </div>
+              <div class="flex align-items-center">
+                <p-radioButton formControlName="jobQualification" name="jobQualification" value="Graduation" [(ngModel)]="educationRequirement" inputId="graduation"></p-radioButton>
+                <label for="graduation" class="ml-2">Graduation</label>
+              </div>
+            </div>
+            <div class="flex flex-wrap  p-fluid">
+              <!-- <label style="font-size: 12px;" class="text-muted font-bold block" for="service-price">SERVICE CATEGORY</label> -->
+              <p style="font-size: 12px;" class="mt-2" for="job-salary">Job CATEGORY</p>
+              <ul class="list-group">
+                <li *ngFor="let profession of professions" class="list-group-item">
+                  <input  [checked]="profession.select" (change)="choices($event)" [value]="profession.id"  class="form-check-input me-1" type="checkbox" aria-label="...">
+                  <span style="font-size: 13px;">{{profession.profession}}</span>
+                </li>
+              </ul>
+              <p *ngIf="selectOneCategory" class="text-danger text-center" style="font-size: 12px;">Please select at least one profession</p>
+            </div>
+            <div class="flex flex-wrap  p-fluid">
+              <!-- <label style="font-size: 12px;" class="text-muted font-bold block" for="service-price">Job Type</label> -->
+              <p style="font-size: 12px;" class="mt-2" for="job-salary">JOB TYPE</p>
+              <ul class="list-group">
+                <li *ngFor="let jobType of jobTypes" class="list-group-item">
+                  <input  [checked]="jobType?.select" (change)="choices($event)" [value]="jobType?.id"  class="form-check-input me-1" type="checkbox" aria-label="...">
+                  <span style="font-size: 13px;">{{jobType?.jobType}}</span>
+                </li>
+              </ul>
+              <p *ngIf="selectOneType" class="text-danger text-center" style="font-size: 12px;">Please select at least one job type</p>
+            </div>
+            <div *ngIf="addJobForm.get('jobQualification')?.invalid && addJobForm.get('jobQualification')?.touched">
+              <span class="text-danger" style="font-size: 12px;" *ngIf="addJobForm.get('jobQualification')?.hasError('required')">*Job education is required</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-content-center mt-2 mb-2">
+                <h6 style="font-size: 12px;" class="text-muted" style="font-size: 12px;">VALID TILL DATE</h6>
+                <p-calendar formControlName="jobValidTill" [style]="{'width': '100%'}" placeholder="Select a valid till date" dateFormat="dd.mm.yy"></p-calendar>
+                <div *ngIf="addJobForm.get('jobValidTill')?.invalid && addJobForm.get('jobValidTill')?.touched">
+                  <span class="text-danger" style="font-size: 12px;" *ngIf="addJobForm.get('jobValidTill')?.hasError('required')">*Job till date is required</span>
+                </div>
+        </div>
+        <div class="d-flex justify-content-center">
+          <p-button [disabled]="addJobForm.invalid" [style]="{'height': '10px'}" size="small" label="ADD JOB" [loading]="loading" (onClick)="addJob()"></p-button>
+        </div>
+      </div>
+    </form>
+    </div>
+  </div>
+</p-dialog>
+</div>

@@ -1,0 +1,48 @@
+<div class="card" [ngStyle]="data.length == 0 ? {'border':'none'} : {}">
+  <p-table #dataTable *ngIf="data.length > 0 ; else addServiceRecord;" 
+      [value]="data"
+      [paginator]="true"
+      [rows]="5"
+      [showCurrentPageReport]="true"
+      [tableStyle]="{ 'min-width': '50rem', 'font-size':'12px'}"
+      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+      (onPage)="pageChange($event)"
+      [rowsPerPageOptions]="[10, 25, 50]">
+      <ng-template pTemplate="header">
+          <tr>
+                 <th *ngFor="let column of columns" [style]="column.style">{{column.name}}</th>
+          </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-data>
+          <tr>
+              <td>{{ viewType == 'jobs' ? data.jobTitle : data.title  | uppercase }}</td>
+              <td style="text-align: center;">{{ viewType == 'jobs' ? data.jobTitle : data?.serviceStartDate | firebaseTimestamp }}</td>
+              <td style="text-align: center;">{{ viewType == 'jobs' ? data.jobTitle : '0'   }}</td>
+              <td style="text-align: center;">{{  data?.isServiceActive == true ? 'ACTIVE' : 'INACTIVE'  }}</td>
+              <td >
+                <p-button (click)="viewCurrentRecords(data)"  label="Details" [text]="true"></p-button>
+                <p-button (click)="updateCurrentRecords(data)" label="Update" [text]="true"></p-button>
+                <p-button icon="pi pi-times" (click)="deleteCurrentRecords(data)"  label="Delete" [text]="true"></p-button>
+              </td>
+          </tr>
+        </ng-template>
+      </p-table>
+      <ng-template #addServiceRecord>
+        <div class="container bg-white"> 
+          <div class="row" style="padding:155px">
+            <div class="col-md-12">
+                <h1 class="text-muted text-center">HEY DEAR, {{ userDetails?.firstName }}</h1>
+                <p class="text-muted text-center">YOU HAVE 0 {{viewType | uppercase}} POSTED YET</p>
+                <div class="d-flex justify-content-center align-items-center" style="min-height: 10vh;">
+                  <button (click)="showJobDialog()" *ngIf="viewType == 'jobs'; else servicesViewBtn" class="btn btn-sm btn-primary">ADD {{ viewType | uppercase}}</button>
+                  <ng-template #servicesViewBtn>
+                    <button (click)="showAddServiceDialog()" class="btn btn-sm btn-primary">ADD {{ viewType | uppercase}}</button>
+                  </ng-template>
+                </div>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+</div>
+<app-add-service></app-add-service>
+<app-add-job></app-add-job>

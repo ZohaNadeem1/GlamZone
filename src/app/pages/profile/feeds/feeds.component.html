@@ -1,0 +1,26 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="card p-3 bg-light">
+            <h1 class="text-danger">MY FEEDS</h1>
+            <p>These feedback are given by customers</p>
+            <div class="scroll-container">
+                <div class="content px-4" style="padding-top: 39px;">
+                    <div *ngIf="feeds.length > 0; else notFoundFeeds">
+                        <div *ngFor="let feed of feeds" class="bg-white m-1 p-3">
+                            <h4 class="text-primary">{{ feed?.fullName | uppercase }}</h4>
+                            <span class="text-muted">Mail - {{ feed?.email }}</span>
+                            <p class="mt-3">
+                              {{ feed?.message | uppercase }}
+                            </p>
+                        </div>
+                    </div>
+                    <ng-template #notFoundFeeds class="card">
+                        <div class="card p-5" style="border:none;height: 50vh;">
+                            <h1 class="text-muted text-center" style="margin-top:120px">0 FEEDS FOUND YET!</h1>
+                        </div>
+                    </ng-template>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,86 @@
+<div class="modal modal-xl fade" #jobModal id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="staticBackdropLabel">JOB DETAILS</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+       <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-5 p-3 m-3 bg-light">
+            <h5 class="card-title">{{ jobDetail?.jobTitle | uppercase }} </h5>
+            <p class="text-muted"> Job Location,
+              <!-- {{ jobDetail?.parlourInfo }}  -->
+              <span *ngFor="let location of jobDetail?.parlourInfo?.location">{{ location }}</span>
+            </p>
+            <p style="font-size: 12px;" class="card-text">{{ jobDetail?.jobDescription | uppercase}}.</p>
+            <p class="card-text">
+               <small class="text-muted">  Qualification {{ jobDetail?.jobQualification }}</small>
+               |<small class="text-danger">  Salary {{jobDetail?.jobSalary | currency : 'PKR. '}}</small>
+            </p>
+            <h5 class="card-title"><a data-bs-dismiss="modal" aria-label="Close" routerLink="/parlours/details/{{jobDetail?.parlourId}}"  id="company-title">{{jobDetail?.parlourInfo.businessTitle | uppercase}}</a></h5>
+            <p class="text-muted">  Company Location, 
+              <span style="font-size: 13px" class="text-danger" *ngFor="let location of jobDetail?.parlourInfo?.location"> {{ location | uppercase }} </span>
+            </p>
+            <p style="margin-top: -15px" class="card-text">
+               <small class="text-muted">Contact  +92 {{ jobDetail?.parlourInfo?.businessContact }}</small>
+               <!-- |<small class="text-muted"> Contact Person Name Zoha Nadeem</small> -->
+            </p>
+          </div>
+          <div class="col-md-6 p-3 m-3 bg-white">
+            <h6 class="text-muted">APPLY HERE</h6>
+            <span style="font-size:12px" class="text-muted">Kindly, provide the required details for this current job. We will contact you once shortlisted.</span>
+            <form [formGroup]="applyForm" (ngSubmit)="submitJob()">
+            <div class="p-3 mt-4 bg-light">
+              <h6 class="text-muted text-center">INDIVIDUAL INFORMATION</h6>
+              <span class="p-float-label">
+                <input formControlName="applicantFirstName" style="width: 100%;" pInputText id="firstname"  />
+                <label for="firstname">First Name</label>
+              </span>
+              <div *ngIf="applyForm.get('applicantFirstName')?.invalid && applyForm.get('applicantFirstName')?.touched">
+                <span class="text-danger" style="font-size: 12px;" *ngIf="applyForm.get('applicantFirstName')?.hasError('required')">*Firstname is required</span>
+              </div>
+              <span class="p-float-label mt-4">
+                <input formControlName="applicantLastName" style="width: 100%;" pInputText id="lastname"  />
+                <label for="lastname">Last Name</label>
+              </span>
+              <div *ngIf="applyForm.get('applicantLastName')?.invalid && applyForm.get('applicantLastName')?.touched">
+                <span class="text-danger" style="font-size: 12px;" *ngIf="applyForm.get('applicantLastName')?.hasError('required')">*Lastname is required</span>
+              </div>
+              <span class="p-float-label mt-4">
+                <input formControlName="applicantContact" style="width: 100%;" pInputText id="contact" pKeyFilter="int" />
+                <label for="contact">Contact Number</label>
+              </span>
+              <div *ngIf="applyForm.get('applicantContact')?.invalid && applyForm.get('applicantContact')?.touched">
+                <span class="text-danger" style="font-size: 12px;" *ngIf="applyForm.get('applicantContact')?.hasError('required')">*Contact number is required</span>
+              </div>
+              <span class="p-float-label mt-4 mb-2">
+                <textarea formControlName="applicantExperience" id="float-input" rows="2" cols="30" style="width: 100%;" pInputTextarea></textarea>
+                <label for="float-input">Describe Experience</label>
+              </span>
+              <div *ngIf="applyForm.get('applicantExperience')?.invalid && applyForm.get('applicantExperience')?.touched">
+                <span class="text-danger" style="font-size: 12px;" *ngIf="applyForm.get('applicantExperience')?.hasError('required')">*Experiece is required</span>
+              </div>
+              <span class="p-float-label mt-4 mb-2">
+                <p-chips formControlName="applicantQualification" [style]="{'width':'100%'}" [max]="3" separator="," placeholder="Qualifications Hint: a, b, c"></p-chips>
+              </span>
+              <div *ngIf="applyForm.get('applicantQualification')?.invalid && applyForm.get('applicantQualification')?.touched">
+                <span class="text-danger" style="font-size: 12px;" *ngIf="applyForm.get('applicantQualification')?.hasError('required')">*Qualification is required, atleast mention one.</span>
+              </div>
+              <div class="flex justify-content-center">
+                <p-fileUpload (onSelect)="uploadFile($event)" (onClear)="clearPDF()" [class]="'uploader'" mode="basic" chooseLabel="UPLOAD RESUME" name="cv"  accept=".pdf" [maxFileSize]="1000000" ></p-fileUpload>
+                <div class="text-center">
+                  <span *ngIf="applicantCVMessage" class="text-danger text-center m-3">*Please, upload a resume or cv. Thanks</span>
+                </div>
+                <p-button [disabled]="applyForm.invalid" (click)="addJob(jobDetail?._id)" label="APPLY" [loading]="loading"></p-button>
+              </div>
+            </div>
+          </form>
+          </div>
+        </div>
+       </div>
+      </div>
+    </div>
+  </div>
+</div>

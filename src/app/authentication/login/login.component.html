@@ -1,0 +1,34 @@
+<div class="container-fluid right-panel mt-5">
+  <div class="row">
+    <div class="col md-6 mt-5" style="padding: 70px">
+      <h1 class="text-center">GlamZone <span class="text-danger">SIGN IN</span></h1>
+      <p class="text-center" style="font-size: 12px;">Sign in for a journey of beauty and bliss, where every visit to <span class="text-danger">GlamZone</span> is a step towards self-love and elegance."</p>
+      <form [formGroup]="loginForm">
+      <div class="col md-6">
+        <div class="flex flex-column gap-2">
+          <label for="email">Email</label>
+          <input formControlName="email" pInputText placeholder="Please, enter email e.g abcd@gmail.com" id="email" aria-describedby="email-help" />
+          <!-- <small id="username-help">Enter your username to reset your password.</small> -->
+          <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+            <!-- <span class="text-danger" *ngIf="loginForm.get('password')?.errors?.required">PASSWORD IS REQUIRED</span> -->
+        <span class="text-danger">Email is required</span>
+          </div>
+        </div>
+        <div class="flex flex-column gap-2">
+          <div class=" flex justify-content-center">
+            <label for="email">Password</label>
+            <p-password formControlName="password"  [style]="{'width': '100%'}" placeholder="Please, enter valid password" [toggleMask]="true"></p-password>
+          </div>
+          <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+            <!-- <span class="text-danger" *ngIf="loginForm.get('password')?.errors?.required">PASSWORD IS REQUIRED</span> -->
+        <span class="text-danger">Password is required</span>
+          </div>
+        </div>
+      </div>
+      <a routerLink="forgot-password"><span class="text-dark" style="position: relative; top: 10px;">Forgot Password</span></a>
+      <button (click)="login()" type="button" class="btn btn-primary btn-sm m-2 float-end" [disabled]="loginForm.invalid">LOG IN</button>
+    </form>
+  </div>
+     <p *ngIf="emailNotVerified" class="text-danger text-center" style="font-size: 18px;">Please, verify email before login. Thanks!</p>
+     <p *ngIf="invalidCredentials" class="text-danger text-center" style="font-size: 18px;">Invalid credentials, please try again. Thanks</p>
+  </div>

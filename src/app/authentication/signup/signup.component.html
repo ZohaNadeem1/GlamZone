@@ -1,0 +1,41 @@
+<div class="container-fluid right-panel mt-5">
+  <div class="row">
+    <div class="col md-6 mt-3" style="padding: 50px">
+      <h3 class="text-center">GlamZone <span class="text-danger">SIGN UP</span></h3>
+      <p class="text-center" style="font-size: 12px;">"Sign up for a beauty experience like no other – where glamour meets expertise at <span class="text-danger">GlamZone</span>"</p>
+      <div class="col md-6">
+        <form [formGroup]="signupForm">
+        <div class="flex flex-column gap-2">
+          <label for="first-name">First Name</label>
+          <input formControlName="firstName" pInputText placeholder="Please, enter first name" id="first-name" aria-describedby="email-help" />
+          <!-- <small id="username-help">Enter your username to reset your password.</small> -->
+        </div>
+        <div class="flex flex-column gap-2">
+          <label for="last-name">Last Name</label>
+          <input formControlName="lastName" pInputText placeholder="Please, enter last name" id="last-name" aria-describedby="last-name-help" />
+          <!-- <small id="username-help">Enter your username to reset your password.</small> -->
+        </div>
+        <div class="flex flex-column gap-2">
+          <label for="email">Email</label>
+          <input formControlName="email" pInputText placeholder="Please, enter email e.g abcd@gmail.com" id="email" aria-describedby="email-help" />
+          <!-- <small id="username-help">Enter your username to reset your password.</small> -->
+        </div>
+        <div class="flex flex-column gap-2">
+          <div class=" flex justify-content-center">
+            <label for="password">Password</label>
+            <p-password formControlName="password" id="password" [style]="{'width': '100%'}" placeholder="Please, enter valid password" [toggleMask]="true"></p-password>
+          </div>
+        </div>
+        <div class="flex flex-column gap-2">
+          <div class=" flex justify-content-center">
+            <label for="confirm-password">Confirm Password</label>
+            <p-password id="confirm-password" formControlName="confirmPassword"  [style]="{'width': '100%'}" placeholder="Please, enter valid password" [toggleMask]="true"></p-password>
+          </div>
+        </div>
+      </form>
+      </div>
+      <!-- <span class="text-success" style="font-size:12px; font-weight: bold;" *ngIf="firebaseSuccessFlag">PLEASE VERIFY ACCOUNT WE HAVE SEND VERIFICATION LINK.</span> -->
+      <button type="button" (click)="signup()" class="btn btn-primary btn-sm m-2 float-end">Signup</button>
+    </div>
+  </div>
+

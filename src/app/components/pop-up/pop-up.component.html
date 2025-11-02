@@ -1,0 +1,96 @@
+
+<div class="modal modal-xl fade" [id]="modalId" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">SERVICE DETAILS</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-6 bg-light">
+              <div class="">
+                <app-slider [height]="'350px'" [images]="service?.servicePicture"></app-slider>
+               </div>             
+               <div class="">
+                <span class="text-dark" style="font-weight: bolder; text-justify: auto;">{{ service?.parlourTitle |
+                  uppercase}}</span>
+                <h2 class="text-primary">{{ service?.title |uppercase}}</h2>
+                <h6 class="">Description, {{ service?.description | uppercase}} .</h6>
+                  <div class="mt-3">
+                  <span class="text-dark text-uppercase" style="font-weight: bolder;"> PRICE | <span
+                    class="text-danger"> {{ service?.price }} PKR</span></span>
+
+                    <p style="font-weight: bolder;">SERVICE CATEGORY : 
+                    <span class="text-danger" *ngFor="let category of service?.serviceCategory">{{ category | uppercase}}. </span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 mt-3">
+              <h3 class="text-center text-muted">BOOK YOUR <span class="text-danger">SLOTS NOW</span></h3>
+                <p class="text-muted text-center ">PLEASE PROVIDE INFORMATION</p>
+
+              <div *ngIf="reserveService" class="p-1">
+
+                <form [formGroup]="bookingForm" (ngSubmit)="load()">
+
+                  <div class="flex flex-row justify-content-center">
+                    <span class="p-float-label mt-4">
+                      <input formControlName="userFullName" pInputText pTooltip="Enter Your User Name" id="username"  />
+                      <label for="username">Username for contact</label>
+                    </span>
+                  </div>
+                  
+                  <div *ngIf="bookingForm.get('userFullName')?.invalid && bookingForm.get('userFullName')?.touched">
+                    <span class="text-danger" style="font-size: 12px;" *ngIf="bookingForm.get('userFullName')?.hasError('required')">*User Name is required</span>
+                  </div>
+
+                  <div class="flex flex-row justify-content-center">
+                    <span class="p-float-label mt-4">
+                      <input formControlName="userPhoneNumber" pInputText pTooltip="Enter Your Contact Number" id="phonenumber" />
+                      <label for="phonenumber">Phone number for contact</label>
+                    </span>
+                  </div>
+                  
+                  <div *ngIf="bookingForm.get('userPhoneNumber')?.invalid && bookingForm.get('userPhoneNumber')?.touched">
+                    <span class="text-danger" style="font-size: 12px;" *ngIf="bookingForm.get('userPhoneNumber')?.hasError('required')">*Phone Number is required</span>
+                  </div>
+                  
+                  <div class="flex flex-row justify-content-center mt-4">
+                    <p-calendar formControlName="bookingDate" pInputText pTooltip="Please Select The Date" [style]="{'width':'100%', 'height':'44px'}" placeholder="Select Booking Date and Time"
+                      [showIcon]="true" [showTime]="true" [showSeconds]="true"></p-calendar>
+                  </div>
+                    
+                    <div *ngIf="bookingForm.get('bookingDate')?.invalid && bookingForm.get('bookingDate')?.touched">
+                      <span class="text-danger" style="font-size: 12px;" *ngIf="bookingForm.get('bookingDate')?.hasError('required')">*Booking Date and Time is required</span>
+                    </div>
+                    
+                    <div class="flex flex-row justify-content-center">
+                      <span class="p-float-label mt-4">
+                        <textarea formControlName="bookingSummary" rows="2" pTooltip="Enter your message for further information" style="width: 100%;"
+                        cols="30" pInputTextarea [autoResize]="true"></textarea>
+                      <label for="float-input">Summary</label>
+                    </span>
+                  </div>
+
+                  <div *ngIf="bookingForm.get('bookingSummary')?.invalid && bookingForm.get('bookingSummary')?.touched">
+                    <span class="text-danger" style="font-size: 12px;" *ngIf="bookingForm.get('bookingSummary')?.hasError('required')">*Summary is required</span>
+                  </div>
+
+                <div class="mt-3 float-end">
+                  <p-button label="Book Now" [loading]="loading"  type="submit" [disabled]="bookingForm.invalid"></p-button>
+                </div>
+
+              </form>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  

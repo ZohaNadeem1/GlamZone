@@ -1,0 +1,62 @@
+<p-dialog header="JOB UPDATE" [(visible)]="visible" (onHide)="hide()" [style]="{width: '50vw', 'font-size':'12px'}"  [maximizable]="true">
+  <div class="container">
+    <div class="row">
+      <h6 class="text-muted text-center">UPDATE JOB FOR YOUR PARLOUR</h6>
+      <div class="col-md-12 bg-light p-3  mb-1">
+        <form [formGroup]="updateJobForm" (ngSubmit)="submitUpdateJob()">
+          <div class="flex flex-column gap-2">
+            <label style="font-size: 12px;" for="username">JOB TITLE</label>
+            <input *ngIf="updateJobForm.get('jobTitle')" pInputText formControlName="jobTitle" placeholder="ADD JOB TITLE" id='job-title' aria-describedby="username-help" />
+          </div>
+          <div class="flex flex-wrap gap-3 p-fluid mb-1">
+            <div class="flex-auto">
+              <label style="font-size: 12px;" class="font-bold block" for="job-salary">JOB SALARY</label>
+              <p-inputNumber *ngIf="updateJobForm.get('jobSalary')" formControlName="jobSalary" [autofocus]="false" id="job-salary" [style]="{'border-radius':'0px','height': '12px','font-size': '12px'}"
+              placeholder="Job Salary" inputId="currency-us" mode="currency" currency="PKR" locale="en-US"> </p-inputNumber>
+            </div>
+          </div>
+          <div class="flex flex-wrap  p-fluid">
+            <div class="flex-auto">
+              <p style="font-size: 12px;" class="mt-2" for="job-salary">JOB DESCRIPTION</p>
+              <textarea *ngIf="updateJobForm.get('jobDescription')" formControlName="jobDescription"  style="width: 100%; margin-top:-12px" rows="3" placeholder="Job description" [maxLength]="200" [autocapitalize]="true" cols="30" pInputTextarea ></textarea>
+            </div>
+          </div>
+          <h6 class="text-muted" style="font-size: 12px;">JOB QUALIFICATION</h6>
+          <div class="flex p-fluid">
+            <div class="flex-auto">
+              <div class="card gap-1 mt-1 p-2" style="border:1px solid black">
+                <div class="flex align-items-center">
+                  <p-radioButton *ngIf="updateJobForm.get('jobQualification')" formControlName="jobQualification" name="jobQualification" value="Not Required" [(ngModel)]="educationRequirement" inputId="not-required"></p-radioButton>
+                  <label for="not-required" style="margin-left: 5px;" class="ml-2">Not Required</label>
+                </div>
+                <div class="flex align-items-center">
+                  <p-radioButton *ngIf="updateJobForm.get('jobQualification')" formControlName="jobQualification" name="jobQualification" value="Diploma" [(ngModel)]="educationRequirement" inputId="diploma"></p-radioButton>
+                  <label for="diploma" style="margin-left: 5px;">Diploma</label>
+                </div>
+            <div class="flex align-items-center">
+              <p-radioButton *ngIf="updateJobForm.get('jobQualification')" formControlName="jobQualification" name="jobQualification" value="Matric" [(ngModel)]="educationRequirement" inputId="matric"></p-radioButton>
+              <label for="matric" style="margin-left: 5px;">Matric</label>
+            </div>
+            <div class="flex align-items-center">
+              <p-radioButton  *ngIf="updateJobForm.get('jobQualification')" formControlName="jobQualification" name="jobQualification" value="Intermediate" [(ngModel)]="educationRequirement" inputId="intermediate"></p-radioButton>
+              <label for="intermediate" style="margin-left: 5px;">Intermediate</label>
+            </div>
+            <div class="flex align-items-center">
+              <p-radioButton *ngIf="updateJobForm.get('jobQualification')" formControlName="jobQualification" name="jobQualification" value="Graduation" [(ngModel)]="educationRequirement" inputId="graduation"></p-radioButton>
+              <label for="graduation" style="margin-left: 5px;">Graduation</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-content-center mt-1 mb-2">
+        <h6 style="font-size: 12px;" class="text-muted" style="font-size: 12px;">VALID TILL DATE - {{ updateJobForm.get('jobValidTill')?.value | firebaseTimestamp }}</h6>
+        <p-calendar formControlName="jobValidTill" *ngIf="updateJobForm.get('jobValidTill')" [style]="{'width': '100%'}" placeholder="Select a valid till date" dateFormat="dd.mm.yy"></p-calendar>
+      </div>
+    </form>
+      <div class="d-flex justify-content-center">
+        <p-button [style]="{'height': '10px'}" size="small" label="UPDATE JOB" [loading]="loading" (onClick)="updateJob()"></p-button>
+    </div>
+  </div>
+</div>
+</div>
+</p-dialog>

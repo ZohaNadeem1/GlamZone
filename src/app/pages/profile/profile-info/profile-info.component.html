@@ -1,0 +1,17 @@
+<div class="container">
+  <div class="row">
+    <div class="col-md-4">
+        <app-dashboard-pie-chart [series]="jobsAndSeriesStatus"></app-dashboard-pie-chart>
+        <app-dashboard-polar [series]="inactiveJobsAndServices"></app-dashboard-polar>
+    </div>
+    <div class="col-md-8">
+      <app-dashboard-multi-axis [series]="annualStatistic"></app-dashboard-multi-axis>
+      <div class="bg-white mt-4 p-4">
+        <h3 class="text-danger">GLAMZONE LTD</h3>
+        <span style="font-size: 14px;" class="text-muted">DEAR CUSTOMER, WE ARE HAPPY ON YOUR CHOICE OF USING GLAMZONE PLATFORM.</span>
+        <p class="text-muted">YOU CAN <span class="text-danger">PROMOTE</span> PARLOUR. CONTACT US TO GET POPULARITY OF BUSINESS</p>
+        <button class="btn btn-danger btn-sm">CONNECT WITH US</button>
+      </div>
+    </div>
+  </div>
+</div> 

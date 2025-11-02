@@ -1,0 +1,8 @@
+<div class="container-fluid">
+    <div class="row">
+        <app-jobs-table (deleteRecord)="deleteCurrentRecord($event)" (updateRecord)="updateCurrentRecord($event)" (viewRecord)="viewCurrentRecord($event)" [columns]="jobsTable"></app-jobs-table>
+    </div>
+</div>
+<app-confirmation></app-confirmation>
+<app-job-details-pop-up></app-job-details-pop-up>
+<app-update-job></app-update-job>

@@ -1,0 +1,26 @@
+.active a {
+    color : blue
+}
+
+ul li a {
+     font-size: 16px;
+}
+
+ul li a:hover {
+    color: black;
+    background: rgb(240, 239, 239);
+}
+
+::ng-deep  .p-avatar {
+    position:relative;
+    top: -6px; 
+}
+::ng-deep .profileActive .p-avatar img {
+    border-radius: 100%;
+    border: 1px solid blue;
+}
+#log-out:hover{
+    color: black;
+    background: rgb(240, 239, 239);
+    cursor: pointer;
+}

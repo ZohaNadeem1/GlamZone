@@ -1,0 +1,45 @@
+<nav class="navbar navbar-expand-lg navbar-white bg-white fixed-top" >
+  <div class="container-fluid">
+      <a class="navbar-brand p-1 px-2 pt-2" href="#"><img src="../../../assets/imgs/logo 4.png" height="60px" width="160px"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav" >
+          <ul class="navbar-nav ms-auto">
+              <li class="nav-item" [class.active]="isActive('/')">
+                  <a class="nav-link"  routerLink="">Home</a>
+              </li>
+              <li class="nav-item" [class.active]="isActive('/services')">
+                  <a class="nav-link"  routerLink="services">Find Services</a>
+              </li>
+              <li class="nav-item" [class.active]="isActive('/jobs')">
+                <a class="nav-link" routerLink="jobs">Find Jobs</a>
+              </li>
+              <li class="nav-item" [class.active]="isActive('/parlours')">
+                <a class="nav-link" routerLink="parlours">Find Parlours</a>
+              </li>
+              <li class="nav-item" [class.active]="isActive('/about-us')">
+                  <a class="nav-link" routerLink="about-us">About</a>
+              </li>
+              <li class="nav-item" [class.active]="isActive('/contact')">
+                  <a class="nav-link" routerLink="contact" href="#">Contact</a>
+              </li>
+              <li class="nav-item" [class.active]="isActive('/my-bookings')">
+                <a class="nav-link" routerLink="my-bookings" href="#">My Bookings</a>
+            </li>
+
+              <li class="nav-item" *ngIf="isLogin" style="margin-top: 7px;">
+                <a id="log-out" (click)="logout()"  style="color: red;">Logout</a>
+            </li>
+
+              <li class="nav-item" [class.profileActive]="isActive('/profile')">
+                <button *ngIf="!isLogin"  style="margin-top: 5px;" class="btn btn-sm btn-primary py-1 px-1 fs-12" routerLink="/authentication">Join Us</button>
+                <!-- <button *ngIf="isLogin" (click)="logout()"  style="margin-top: 5px;" class="btn btn-sm btn-danger py-1 px-1 fs-12">Logout</button> -->
+                <button *ngIf="isLogin" class="btn btn-sm " routerLink="profile">
+                    <p-avatar image="{{userProfileImage != undefined || userProfileImage == '' ? userProfileImage : 'profile.png'}}" size="large" styleClass="mr-2" shape="circle"></p-avatar>
+                </button> 
+            </li>
+          </ul>
+      </div>
+  </div>
+</nav>

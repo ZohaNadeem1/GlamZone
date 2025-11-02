@@ -1,0 +1,44 @@
+<div style="background-color:rgba(255, 255, 255, 0.9); margin-top: 88px;">
+    <div class="container-fluid p-5">
+        <h3 class="text-center">YOU CAN CHECK <span class="text-danger">YOUR BOOKINGS HERE</span></h3>
+        <p class="text-center" style="font-size: 12px;">Booking messages and status are provided by service provider. Glamzone is only platform to provide the easiness and access to communicate customer and service providers, all responses are made by service provider <span
+        class="text-danger">GlamZone</span> is not responsible for any incovient of reply or inappropariate message.</p>
+        <div class="col-md-12 p-5 text-center card" style="height: 520px;">
+            <div class="mt-3">
+                <h6 class="text-primary">
+                    ENTER CONTACT NUMBER AND BOOKING NUMBER
+                </h6>
+                <span style="font-size: 12px;" class="text-muted">Contact number and booking number should similar which was provided at the booking of service.</span>
+                <form [formGroup]="bookingStatusForm" (ngSubmit)="submitBookingStatus()">
+                    <div class="flex flex-column gap-2 m-2">
+                        <input placeholder="Please, enter contact number." style="width: 40%;" type="number" formControlName="contactNumber">
+                        <div *ngIf="bookingStatusForm.get('contactNumber')?.invalid && bookingStatusForm.get('contactNumber')?.touched">
+                            <span class="text-danger" style="font-size: 12px;" *ngIf="bookingStatusForm.get('contactNumber')?.hasError('required')">*Contact number is required</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-column gap-2 m-2">
+                        <input style="width: 40%;" placeholder="Please, enter booking number." type="text" formControlName="bookingNumber">
+                        <div *ngIf="bookingStatusForm.get('bookingNumber')?.invalid && bookingStatusForm.get('bookingNumber')?.touched">
+                            <span class="text-danger" style="font-size: 12px;" *ngIf="bookingStatusForm.get('bookingNumber')?.hasError('required')">*Booking number is required</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-column gap-2 m-2">
+                        <button type="submit" [disabled]="bookingStatusForm.invalid" class="btn btn-danger btn-sm">CHECK BOOKING</button>
+                    </div>
+                </form>
+            </div>
+            <div class="bg-light mt-3 p-3">
+                <div *ngIf="!bookingStatusNotFound; else notStatusFound">
+                    <h3 class="">BOOKING STATUS</h3>
+                    <p class="text-danger">WE ARE WORKING ON THIS... SO THIS FUNCTIONALITY IS IN PROGRESS. THANKS</p>
+                    <!-- <p>STATUS - <span class="text-success">{{ bookingStatusDetails?.feedbackStatus }}</span></p>
+                    <p>MESSAGE - {{ bookingStatusDetails?.feedbackMessage }}.</p> -->
+                </div>
+                <ng-template #notStatusFound>
+                    <p class="text-danger">NOT FOUND ANY BOOKING. THANKS</p>
+                </ng-template>
+                
+            </div>
+        </div>
+    </div>
+</div>

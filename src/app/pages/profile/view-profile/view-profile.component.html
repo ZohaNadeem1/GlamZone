@@ -1,0 +1,34 @@
+<div class="container bg-white" *ngIf="profileNotExists; else profileNotFound">
+  <div class="row">
+    <div class="col-md-4 p-3">
+      <div class="text-center">
+        <img *ngIf="profileInformation?.profileImage != undefined && profileInformation?.profileImage != ''; else dummyPicture" width="100%" class="img-responsive" [src]="profileInformation?.profileImage" />
+        <ng-template #dummyPicture >
+          <img width="100%" class="img-responsive" src="../../../../assets/imgs/1.jpg" />
+          <span class="text-danger text-center">UPDATE PROFILE PICTURE</span>
+        </ng-template>
+      </div>
+    </div>
+     <div class="col-md-8 p-3">
+      <div class="bg-light p-3">
+        <h5 class="text-danger">{{ profileInformation?.firstName | uppercase}}</h5>
+        <p style="margin-top: -8px; font-size: 16px;" class="text-primary">{{ profileInformation?.lastName | uppercase}}</p>
+        <p class="text-muted" style="margin-top: -20px;">+92 {{profileInformation?.contactNumber}} | {{profileInformation?.email}}</p>
+        <button (click)="editProfile()" type="button" class="btn btn-sm btn-danger">EDIT PROFILE</button>
+      </div>
+    </div>
+  </div>
+</div>
+<ng-template #profileNotFound>
+    <div class="container bg-white"> 
+      <div class="row" style="padding:155px">
+        <div class="col-md-12">
+          <h1 class="text-muted text-center">Hey dear, Welcome in GlamZone</h1>
+          <p class="text-muted text-center">Can you please provide us, your basic information?</p>
+          <div class="d-flex justify-content-center align-items-center" style="min-height: 10vh;">
+            <button (click)="editProfile(true)" class="btn btn-sm btn-danger">ADD PROFILE</button>
+          </div>
+          </div>
+        </div>
+      </div>
+</ng-template>

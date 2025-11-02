@@ -1,0 +1,37 @@
+.right-panel {
+    height: 31rem;
+    position: relative !important;
+    top: 5px;
+    background-color: rgba(255, 255, 255, 0.8); 
+}
+
+input[pInputText]{
+    width: 100%;
+}
+
+::ng-deep .p-inputnumber-input, .p-inputnumber-input:hover , 
+.p-inputnumber-input:focus{
+    border-radius: 0px !important;
+    height: 30px;
+    width: 100%;
+    outline: none;
+    border: 1px solid black !important;
+    border-radius: 0% !important;
+    box-shadow: none;
+}
+
+::ng-deep input[type="password"] {
+    border-radius: 0px !important;
+    height: 30px;
+    width: 100%;
+    outline: none;
+    border: 1px solid black !important;
+    border-radius: 0% !important;
+    box-shadow: none;
+}
+
+::ng-deep .p-button-label{
+      font-size: 12px;
+      font-weight: normal !important;
+} 
+

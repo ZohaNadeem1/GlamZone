@@ -1,0 +1,65 @@
+<p-dialog header="JOB DETAILS" [(visible)]="visible" (onHide)="hide()" [style]="{width: '50vw', 'font-size':'12px'}"  [maximizable]="true">
+   <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+          <h4 class="text-danger">{{ jobData?.jobTitle | uppercase}}</h4>
+          <p class="text-muted">Salary {{ jobData?.jobSalary | currency : 'PKR '}}</p>
+          <div class="p-3 bg-light">
+            <p class="text-muted">Description, {{ jobData?.jobDescription}}.</p>
+          </div>
+          <div class="mt-3 mx-1">
+            <span class="text-primary">Create At {{ jobData?.jobCreationDate | firebaseTimestamp}}</span>
+            <span class="text-primary"> | Till  {{  jobData?.jobValidTill | firebaseTimestamp }}</span>
+            <span class="text-primary"> | Applied   {{ jobData?.userApplied?.length > 0 ? jobData?.userApplied?.length : 0 }}</span>
+          </div>
+          <div class="d-flex justify-content-center mt-5">
+            <button (click)="fetchApplicants()" class="btn btn-danger btn-sm">VIEW APPLICATIONS</button>
+          </div>
+      </div>
+    </div>
+   </div>
+   <div *ngIf="isApplicantEnable" class="container-fluid mt-5">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card">
+          <p-table 
+              [value]="applicantsData"
+              [paginator]="true"
+              [rows]="3"
+              [showCurrentPageReport]="true"
+              [tableStyle]="{ 'min-width': '30rem', 'font-size':'10px'}"
+              currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+              (onPage)="pageChange($event)"
+              [rowsPerPageOptions]="[3]">
+              <ng-template pTemplate="header">
+                  <tr>
+                         <th>Applicant Name</th>
+                         <th>Contact</th>
+                         <th>CV</th>
+                         <th>Experience</th>
+                         <th>Qualification</th>
+                  </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-data>
+                  <tr>
+                      <td> {{ data?.applicantFirstName | uppercase }} {{ data?.applicantLastName | uppercase }}</td>
+                      <td style="text-align: center;">{{ data?.applicantContact }}</td>
+                      <td style="text-align: center;">
+                        <a href="{{ data?.cvURL }}" target="_blank">CV</a>
+                      </td>
+                      <td style="text-align: center;">{{ data?.applicantExperience | uppercase }}</td>
+                      <td style="text-align: center;">
+                        <span *ngFor="let qualification of data?.applicantQualification; let qualificationIndex = index">
+                          {{  qualification | uppercase}}.
+                        </span>
+                      </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+        </div>
+        <app-add-service></app-add-service>
+        <app-add-job></app-add-job>
+      </div>
+    </div>
+   </div>
+</p-dialog>

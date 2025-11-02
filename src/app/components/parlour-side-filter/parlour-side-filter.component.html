@@ -1,0 +1,20 @@
+<div class="m-3 p-3">
+  <h6 class="text-danger">Parlour By Location</h6>
+  <p class="text-muted" style="font-size: 12px;">Here, you can search by location.</p>
+  <ul class="list-group" >
+    <li *ngFor="let location of locations" class="list-group-item" style="border: none;">
+      <input (change)="filterParlours($event)" [checked]="location.select" [value]="location.id" class="form-check-input me-1" type="checkbox" value="" aria-label="...">
+      <span class="text-muted">{{location.location}}</span>
+    </li>
+  </ul>
+</div>
+<div class="m-3 bg-light p-3">
+  <h6 class="text-primary">Parlours By Professions</h6>
+  <p class="text-muted" style="font-size: 12px;">Find parlours by Professions.</p>
+  <ul class="list-group">
+    <li *ngFor="let profession of professions" class="list-group-item">
+      <input (change)="filterParlours($event)" [checked]="profession.select" [value]="profession.id" class="form-check-input me-1" type="checkbox" value="" aria-label="...">
+      <span class="text-muted">{{profession.profession}}</span>
+    </li>
+  </ul>
+</div>

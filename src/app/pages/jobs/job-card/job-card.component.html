@@ -1,0 +1,23 @@
+<div class="row g-0">
+  <div class="col-md-12">
+    <div class="card-body">
+      <h5 class="card-title">{{ jobDetails?.jobTitle | uppercase}} 
+        <a routerLink="/parlours/details/{{jobDetails?.parlourId}}" id="company-title">{{ jobDetails?.parlourInfo?.businessTitle | uppercase}}</a>
+      </h5>
+      <p class="text-muted">  Location 
+        <span style="font-size: 13px" class="text-danger" *ngFor="let location of jobDetails?.parlourInfo?.location"> {{ location | uppercase }} </span>
+        <span>Job Category</span>
+        <span style="font-size: 13px" class="text-danger" *ngFor="let profession of jobDetails?.jobProfessions"> {{ profession | uppercase }} </span>
+        <span>Job Type</span>
+        <span style="font-size: 13px" class="text-danger" *ngFor="let jobType of jobDetails?.jobTypes"> {{ jobType | uppercase }}. </span>
+      </p>
+      <p style="font-size: 12px;" class="card-text">{{ jobDetails?.jobDescription | uppercase }}.</p>
+      <p class="card-text">
+       <small class="text-muted">Qualifications  {{ jobDetails?.jobQualification }}</small>
+         |<small class="text-muted">  Applied {{ jobDetails?.userApplied?.length > 0 ? jobDetails?.userApplied?.length : 0 }}</small>
+         |<small class="text-danger">  Salary {{jobDetails?.jobSalary | currency : 'PKR. '}}</small>
+        </p>
+        <button class="btn btn-sm btn-danger" (click)="sendJobData(jobDetails)"  data-bs-toggle="modal" data-bs-target="#staticBackdrop"> Easy to apply</button>
+    </div>
+  </div>
+</div>

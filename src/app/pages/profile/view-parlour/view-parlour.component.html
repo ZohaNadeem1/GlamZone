@@ -1,0 +1,49 @@
+<div class="container bg-white">
+  <div class="row" *ngIf="!isParlourNotExisting; else addParlour">
+     <div class="col-md-12 p-3">
+      <div class="bg-light p-3">
+        <h5 class="text-danger">{{ parlourInformation?.businessTitle| uppercase}}</h5>
+        <p style="margin-top: -8px; font-size: 16px;" class="text-primary">{{ parlourInformation?.businessSlogan | uppercase}}</p>
+        <p class="text-muted" style="margin-top: -20px;">Business Contact +92 {{ parlourInformation?.businessContact}}</p>
+        <p class="mt-1">Business Address {{ parlourInformation?.businessAddress }}</p>
+        <button (click)="editParlour()" type="button" class="btn btn-sm btn-danger">EDIT PROFILE</button>
+      </div>
+      <div class="col-md-12 bg-white p-1">
+        <h6>Cover Photo</h6>
+        <div class="bg-light px-5 p-5">
+          <p-image *ngIf="parlourInformation?.businessCoverPicture?.length > 0; else noCoverPage;" width="1200px" height="250rem" [preview]="true" [src]="parlourInformation?.businessCoverPicture[parlourInformation?.businessCoverPicture?.length-1]" alt="" class="img-responsive" />
+          </div>
+          <ng-template #noCoverPage>
+          <p-image  width="1200px" height="250rem" [preview]="true" [src]="'../../../../assets/imgs/1.jpg'" alt="" class="img-responsive" />
+        </ng-template>
+
+      <div class="card d-flex justify-content-center mt-3">
+        <p-toast></p-toast>
+        <p-fileUpload maxFiles="1" name="files[]" [chooseLabel]="'CHOOSE A COVER PICTURE'" [showUploadButton]="false"
+        (onUpload)="onUpload($event)" (onSelect)="onFileSelect($event)" accept="image/*" [maxFileSize]="20000000">
+          <ng-template pTemplate="content">
+            <ul *ngIf="uploadedFiles?.length">
+              <li *ngFor="let file of uploadedFiles">{{ file.name }}</li>
+            </ul>
+          </ng-template>
+        </p-fileUpload>
+      </div>
+      <div class="flex mt-3 justify-content-center">
+          <p-button [style]="{'height': '10px'}" size="small" label="UPDATE COVER PICTURE" [loading]="loadingParlourPictureBtn" (click)="editParlourCoverPicture()"></p-button>
+        </div>
+    </div>  
+  </div>
+</div>
+<ng-template #addParlour>
+    <div class="container bg-white"> 
+      <div class="row" style="padding:155px">
+        <div class="col-md-12">
+            <h1 class="text-muted text-center">Hey dear, {{ 'ZOHA'}}</h1>
+            <p class="text-muted text-center">YOU HAVE NOT ADDED PARLOUR YET</p>
+            <div class="d-flex justify-content-center align-items-center" style="min-height: 10vh;">
+              <button (click)="editParlour()"  class="btn btn-sm btn-primary">ADD PARLOUR</button>
+            </div>
+        </div>
+      </div>
+    </div>
+</ng-template>

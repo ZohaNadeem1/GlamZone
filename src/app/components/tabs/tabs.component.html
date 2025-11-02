@@ -1,0 +1,166 @@
+<div class="card" >
+  <p-tabView [style]="{'padding':'0px', 'font-size' : '12px', 'text-decoration':'none'}">
+      <p-tabPanel header="ABOUT US" >
+        <div class="p-4" style="background-color: rgb(245, 238, 221);">
+                      <h1 class="text-dark" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">{{ details?.businessTitle | uppercase}}</h1>
+            <p class="text-dark">{{ details?.businessSlogan | uppercase}}</p>
+            <!-- <p class="text-muted mt-3">Description, Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nesciunt cupiditate repellat numquam soluta tenetur quisquam aliquam repellendus assumenda exercitationem quae beatae sit culpa maxime, eum ratione fugit aut impedit ullam.</p> -->
+            <!-- <p class="text-muted mt-3">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nesciunt cupiditate repellat numquam soluta tenetur quisquam aliquam repellendus assumenda exercitationem quae beatae sit culpa maxime, eum ratione fugit aut impedit ullam.</p> -->
+          <h5 style="font-size: 12px;" class="mt-2">{{details?.businessDescription}}</h5>
+      
+            <p>Business Category 
+                <span class="text-danger" *ngFor="let category of details?.businessCategory"> {{ category }} </span>
+            </p>
+            <p class="text-muted mt-1"> LOCATION  
+                <span class="text-danger" *ngFor="let location of details?.location"> {{location | uppercase}}.</span>            
+                <span class="text-muted mt-5"> Contact No 92 
+                    <span class="text-danger">{{ details?.businessContact}}</span>
+                </span>
+            </p>
+        </div>
+      </p-tabPanel>
+      <p-tabPanel header="JOBS">
+          <h6 class="text-danger">OUR OPENING JOBS</h6>
+          <span class="text-muted">Easy to apply on verified jobs</span>
+          <div class="container-fluid p-3">
+            <div class="row">
+                <div class="col-md-12  bg-light">
+                    <div class="scroll-container">
+                        <div class="content">
+                            <div *ngIf="parlourJobs.length > 0; else notFoundJobs">
+                                <app-job-card (jobInfo)="getCurrentJob($event)" [class]="'m-1'" *ngFor="let job of parlourJobs" [job]="job"></app-job-card>
+                            </div>
+                            <ng-template #notFoundJobs>
+                                <div  class="text-center" style="padding:90px">
+                                    <h6 class="text-muted">*Parlour owner has not posted any jobs yet. Thanks</h6>
+                                </div>
+                            </ng-template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          </div>
+      </p-tabPanel>
+      <p-tabPanel header="OUR SERVICES">
+        <h6 class="text-danger">OUR SERVICES</h6>
+        <span class="text-muted">You can book our affortable services just one click away.</span>
+        <div class="container-fluid p-3">
+          <div class="row">
+            <div class="scroll-container">
+              <div class="content px-4" style="padding-top: 39px;">
+            <!-- <app-service-card [class]="'m-1'" *ngFor="let service of parlourServices" [item]="service"></app-service-card> -->
+            <div *ngIf="parlourServices.length > 0; else notFoundServices">
+                <div  *ngFor="let item of parlourServices">
+                    <div class="">
+                      <div class="card-body" *ngIf="item">
+                        <h5 class="card-title">{{ item?.title | uppercase }}  {{ item?.parlourTitle | uppercase }}</h5>
+                        <p style="font-size: 12px;" class="text-muted">Service Category -   
+                          <span class="text-danger" *ngFor="let category of item?.serviceCategory"> {{ category }} </span>
+                        </p>
+                        <p style="font-size: 14px;" class="card-text">{{ item?.description }}</p>
+                        <p style="font-size: 12px;" class="card-text">
+                              <small class="text-muted">Posted 3 mins ago</small>
+                            - <small class="text-danger">  PRICE PKR. {{ item?.price }} </small>
+                            - <small class="text-primary">  Location  
+                              <small *ngFor="let location of item?.location"> {{ location }}</small> 
+                            </small>
+                          </p>
+                          <!-- <button class="btn btn-sm btn-primary m-1"  data-bs-toggle="modal" data-bs-target="#staticBackdrop">View Details</button> -->
+                          <button type="button" data-bs-toggle="modal" data-bs-target="#service" class="btn btn-sm btn-danger ">View Details</button>
+                      </div>
+                    </div>
+                </div>
+            </div>
+            <ng-template #notFoundServices>
+                <div  class="text-center" style="padding:90px">
+                    <h6 class="text-muted">*Parlour owner has not posted any services yet. Thanks</h6>
+                </div>
+            </ng-template>
+          </div>
+          
+        </div>
+      </div>
+        </div>
+      </p-tabPanel>
+      <p-tabPanel header="CONTACT US">
+        <h3 class="text-center">YOUR FEEDBACK IS <span class="text-danger">SO MUCH IMPORTANT</span></h3>
+                  <p class="text-center" style="font-size: 12px;">We are delight to achieve your crusial feedback. Your feed for <span class="text-danger">{{ details?.businessTitle}}</span>
+                     is so important which helps us to improve our services.</p>
+                  
+        <div class="bg-light p-3">
+            <form [formGroup]="feedbackForm" (ngSubmit)="submitFeedback()">
+                    <div class="flex flex-column gap-2" >
+                      <label for="fullname">Full Name</label>
+                      <input style="width: 100%;" formControlName="fullName" pInputText placeholder="Please, enter fullname" id="fullname" aria-describedby="fullname-help" />
+                      <!-- <small id="username-help">Enter your username to reset your password.</small> -->
+                      <div *ngIf="feedbackForm.get('fullName')?.invalid && feedbackForm.get('fullName')?.touched">
+                        <span class="text-danger" style="font-size: 12px;" *ngIf="feedbackForm.get('fullName')?.hasError('required')">*Fullname is required</span>
+                      </div>
+                    </div>
+                  <div class="flex flex-column gap-2">
+                    <label for="email">Email</label>
+                    <input style="width: 100%;" formControlName="email" pInputText  placeholder="Please, enter email e.g abcd@gmail.com" id="email" aria-describedby="email-help" />
+                    <div *ngIf="feedbackForm.get('email')?.invalid && feedbackForm.get('email')?.touched">
+                      <span class="text-danger" style="font-size: 12px;" *ngIf="feedbackForm.get('email')?.hasError('required')">*Email is required</span>
+                      <span class="text-danger" style="font-size: 12px;" *ngIf="feedbackForm.get('email')?.hasError('email')">*Valid email is required</span>
+                    </div>
+                    <!-- <small id="username-help">Enter your username to reset your password.</small> -->
+                  </div>
+                  <div class="flex flex-wrap  p-fluid">
+                    <div class="flex-auto">
+                      <label class="mb-3" for="message">Message</label>
+                      <textarea formControlName="message" id="message" style="width: 100%; margin-top:-12px" rows="3" placeholder="MESSAGE" [maxLength]="100" [autocapitalize]="true" cols="30" pInputTextarea ></textarea>
+                      <div *ngIf="feedbackForm.get('message')?.invalid && feedbackForm.get('message')?.touched">
+                        <span class="text-danger" style="font-size: 12px;" *ngIf="feedbackForm.get('message')?.hasError('required')">*Message is required</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p *ngIf="feedbackLabel" class="text-success text-center">Your feedback submitted to us. Thanks! </p>
+                <button [disabled]="feedbackForm.invalid" type="button" (click)="addFeedback()" class="btn btn-primary btn-sm m-2 float-end">SEND</button>
+          </form>
+        </div>
+    </p-tabPanel>
+    <!-- <p-tabPanel header="REVIEWS">
+        <h6>REVIEWS (1000)</h6>
+        <p>These reviews are given by customers who have used our services.</p>
+        <div class="bg-light m-1 p-3">
+            <h6>Service Title</h6>
+            <span class="text-primary">Reviewed By - Zoha Nadeem</span>
+            <p class="mt-3">
+                At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa
+                qui officia deserunt molliti    a animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus.
+            </p>
+            <span class="text-primary">Reviewed By - Zoha Nadeem</span>
+            <p class="mt-3">
+                At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa
+                qui officia deserunt molliti    a animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus.
+            </p>
+            <span class="text-primary">Reviewed By - Zoha Nadeem</span>
+            <p class="mt-3">
+                At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa
+                qui officia deserunt molliti    a animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus.
+            </p>
+        </div>
+        <div class="bg-light m-1 p-3">
+            <h6>Service Title</h6>
+            <span class="text-primary">Reviewed By - Zoha Nadeem</span>
+            <p class="mt-3">
+                At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa
+                qui officia deserunt molliti    a animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus.
+            </p>
+            <span class="text-primary">Reviewed By - Zoha Nadeem</span>
+            <p class="mt-3">
+                At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa
+                qui officia deserunt molliti    a animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus.
+            </p>
+            <span class="text-primary">Reviewed By - Zoha Nadeem</span>
+            <p class="mt-3">
+                At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa
+                qui officia deserunt molliti    a animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus.
+            </p>
+        </div>
+    </p-tabPanel> -->
+  </p-tabView>
+</div>
+
+<app-jobs-pop-up [jobDetail]="jobDetails"></app-jobs-pop-up>

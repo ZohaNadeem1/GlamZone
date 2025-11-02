@@ -1,0 +1,46 @@
+<div class="container-fluid">
+  <div class="row">
+    <div [ngStyle]="data.length == 0 ? {'border':'none'} : {}">
+      <p-table #dataTable  *ngIf="data.length > 0 ; else recordNotFound;" 
+          [value]="data"
+          [paginator]="true"
+          [rows]="5"
+          [showCurrentPageReport]="true"
+          [tableStyle]="{ 'min-width': '50rem', 'font-size':'12px'}"
+          currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+          (onPage)="pageChange($event)"
+          [rowsPerPageOptions]="[10, 25, 50]">
+          <ng-template pTemplate="header">
+              <tr>
+                     <th class="text-center">Service Title</th>
+                     <th class="text-center">Booking Date</th>
+                     <th class="text-center">Booking Status</th>
+                     <th class="text-center">Action</th>
+              </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-data>
+              <tr>
+                  <td>{{ data?.service?.title  | uppercase }}</td>
+                  <td style="text-align: center;">{{  data?.bookingDate | firebaseTimestamp }}</td>
+                  <td style="text-align: center;">{{  data?.feedbackStatus != undefined ? data?.feedbackStatus.toUpperCase()   : 'N/A' | uppercase }}</td>
+                  <td class="d-flex justify-content-center">
+                    <p-button (click)="viewBooking(data)" icon="pi pi-book" label="Details" [text]="true"></p-button>
+                    <p-button (click)="deleteBooking(data)" icon="pi pi-times"  label="Delete" [text]="true"></p-button>
+                  </td>
+              </tr>
+            </ng-template>
+          </p-table>
+          <ng-template #recordNotFound>
+            <div class="container bg-white"> 
+              <div class="row" style="padding:155px">
+                <div class="col-md-12 bg-light p-5">
+                    <h1 class="text-muted text-center">YOU HAVE 0 BOOKINGS NOW</h1>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+    </div>
+  </div>
+</div>
+<app-booking-dialog></app-booking-dialog>
+<app-booking-delete-confirmation></app-booking-delete-confirmation>
